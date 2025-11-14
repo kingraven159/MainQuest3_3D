@@ -6,9 +6,15 @@ public class FPSCamera : MonoBehaviour
 
     private float xRotation;
     private float yRotation;
+
+    private float rotateAngle = 90f;
+    float xRotate = 0f;
     
-    public void CameraRotate(Vector3 inputVector)
+    public void CameraRotate(float mouseVec)
     {
+        xRotation = mouseVec * rotateAngle * Time.deltaTime;
+        yRotation = mouseVec * rotateAngle * Time.deltaTime;
+
 
     }
 }

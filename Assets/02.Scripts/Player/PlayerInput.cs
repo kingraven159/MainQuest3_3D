@@ -10,6 +10,7 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private KeyCode m_jumpKey = KeyCode.Space;
 
     private Vector3 m_inputVector;
+    private Vector3 m_inputMouseVec;
     private float m_inputX;
     private float m_inputY;
     private float m_inputZ;
@@ -20,6 +21,19 @@ public class PlayerInput : MonoBehaviour
     public Vector3 InputVector
     {
         get { return m_inputVector; }
+    }
+    public Vector3 InputMouseVec
+    {
+        get { return m_inputMouseVec;}
+    }
+    public float MouseX
+    { get { return m_mouseX; } }
+    public float MouseY
+    {  get { return m_mouseY; } }
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
     void Update()
     {
@@ -41,5 +55,7 @@ public class PlayerInput : MonoBehaviour
 
         m_mouseX = Input.GetAxis("Mouse X");
         m_mouseY = Input.GetAxis("Mouse Y");
+
+        m_inputMouseVec = new Vector3(m_mouseX, m_mouseY, 0f);
     }
 }
