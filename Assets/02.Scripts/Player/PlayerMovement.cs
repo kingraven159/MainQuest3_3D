@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float m_moveSpeed = 5f;
     [SerializeField] private float m_acceleration = 10f;
     [SerializeField] private float m_deceleration = 6f;
+
+    [Header("Jump & Gravity")]
     [SerializeField] private float m_jumpForce = 5f;
     [SerializeField] private float m_gravity = -9.81f;
     [SerializeField] private float m_rotationSpeed = 2.5f;
@@ -55,24 +57,26 @@ public class PlayerMovement : MonoBehaviour
         //이동할 거리를 계산
         Vector3 movement = m_currentSpeed * m_speedMultiplier * Time.deltaTime * inputVector.normalized;
         Debug.Log(movement);
-
         //최종 이동
         m_characterController.Move(movement);
-
-        transform.position = new Vector3(transform.position.x, m_initYPos, transform.position.z);
     }
-    public void Gravity(Vector3 inputVector)
+    public void Gravity()
     {
-        if(inputVector.y == 0 && !m_characterController.isGrounded)
-        {
-            m_velocity.y += m_gravity  * Time.deltaTime;
-        }
+        if(characterController.isGrounded && m_velocity.y <0)
+             m_velocity.y = 0;
     }
+   // public void Gravity(Vector3 inputVector)
+   // {
+   //     if(inputVector.y == 0 && !m_characterController.isGrounded)
+   //     {
+   //         m_velocity.y += m_gravity  * Time.deltaTime;
+   //     }
+   // }
     public void Jump(Vector3 inputVector)
     {
         if (inputVector.y > 0 && m_characterController.isGrounded)
         {
-            m_velocity.y = m_jumpForce * Time.deltaTime;
+            m_velocity.y = m_jumpForce;
         }
     }
     public void Rotate(Vector3 rotateVector)

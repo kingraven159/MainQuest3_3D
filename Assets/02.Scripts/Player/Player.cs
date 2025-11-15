@@ -19,17 +19,20 @@ public class Player : MonoBehaviour
         m_playerMovement = GetComponent<PlayerMovement>();
         m_camera =  GetComponent<FPSCamera>(); 
     }
-    private void LateUpdate()
+    private void Update()
     {
-        Vector3 inputVector3 = m_playerInput.InputVector;
-        Vector3 inputMousVec = m_playerInput.InputMouseVec;
+        Vector3 moveInput = m_playerInput.InputVector;
 
-        m_playerMovement.Move(inputVector3);
-        m_playerMovement.Jump(inputMousVec);
-        
+        float mouseX = m_playerInput.MouseX;
+        float mouseY = m_playerInput.MouseY;
+
+        m_playerMovement.Move(moveInput);
+        m_playerMovement.Jump(moveInput);
+        m_playerMovement.Gravity();
+        CameraInput(mouseX, mouseY);
     }
-    private void CameraInput(float mouseVec)
+    private void CameraInput(float mouseX, float mouseY)
     {
-        m_camera.CameraRotate(mouseVec);
+        m_camera.CameraRotate(mouseX, mouseY);
     }
 }
